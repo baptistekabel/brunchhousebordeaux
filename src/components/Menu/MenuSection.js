@@ -188,14 +188,6 @@ const MenuSection = () => {
       price: t('menu.homeItems.scrambledEggsBacon.price'),
       image: "/images/new/toastoeufbrouille.webp",
       homemade: true
-    },
-    {
-      id: 6,
-      name: t('menu.homeItems.beetrootHummus.name'),
-      description: t('menu.homeItems.beetrootHummus.description'),
-      price: t('menu.homeItems.beetrootHummus.price'),
-      image: "/images/new/toasthoumous.webp",
-      homemade: true
     }
   ];
   const navigate = useNavigate();

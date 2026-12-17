@@ -2193,14 +2193,6 @@ const MenuPage = () => {
         },
         {
           name: isEnglish
-            ? "Beetroot hummus, avocado, walnuts"
-            : isSpanish
-            ? "Hummus de remolacha, aguacate, nueces"
-            : "Houmous à la betterave, avocat, noix",
-          price: "12 €"
-        },
-        {
-          name: isEnglish
             ? "Eggplant caviar, sliced chicken, parmesan"
             : isSpanish
             ? "Caviar de berenjena, pollo laminado, parmesano"
@@ -2714,7 +2706,6 @@ const MenuPage = () => {
             },
             "Brioche Tatin (+2€)",
             isEnglish ? "Crème brûlée pancake (+2€)" : isSpanish ? "Pancake crème brûlée (+2€)" : "Pancake crème brûlée (+2€)",
-            isEnglish ? "Nutella cream pancake (+2€)" : isSpanish ? "Pancake crema Nutella (+2€)" : "Pancake crème Nutella (+2€)",
             isEnglish ? "Speculoos cream pancake (+2€)" : isSpanish ? "Pancake crema speculoos (+2€)" : "Pancake crème spéculoos (+2€)",
             isEnglish ? "Tiramisu French toast (+2€)" : isSpanish ? "Tostada francesa tiramisú (+2€)" : "Brioche perdue tiramisu (+2€)",
           ],
@@ -2783,7 +2774,6 @@ const MenuPage = () => {
           description: isEnglish ? "Choose 2 toasts, or 1 salad (not both)" : isSpanish ? "Elige 2 tostadas, o 1 ensalada (no ambas)" : "Choisissez 2 toasts, ou bien 1 salade (pas les deux)",
           options: [
             isEnglish ? "Scrambled eggs, bacon, cherry tomatoes" : isSpanish ? "Huevos revueltos, bacon, tomates cherry" : "Œuf brouillé, bacon, tomates cerises",
-            isEnglish ? "Beetroot hummus, avocado, walnuts" : isSpanish ? "Hummus de remolacha, aguacate, nueces" : "Houmous à la betterave, avocat, noix",
             isEnglish ? "Eggplant caviar, sliced chicken, parmesan" : isSpanish ? "Caviar de berenjena, pollo laminado, parmesano" : "Caviar d'aubergine, émincé de poulet, parmesan",
             isEnglish ? "Salmon, guacamole, fleur de sel" : isSpanish ? "Salmón, guacamole, flor de sal" : "Saumon, guacamole, fleur de sel",
             isEnglish ? "Scrambled egg avocado toast" : isSpanish ? "Tostada huevo revuelto aguacate" : "Toast œuf brouillé avocat",
@@ -2811,7 +2801,6 @@ const MenuPage = () => {
             },
             "Brioche Tatin (+2€)",
             isEnglish ? "Crème brûlée pancake (+2€)" : isSpanish ? "Pancake crème brûlée (+2€)" : "Pancake crème brûlée (+2€)",
-            isEnglish ? "Nutella cream pancake (+2€)" : isSpanish ? "Pancake crema Nutella (+2€)" : "Pancake crème Nutella (+2€)",
             isEnglish ? "Speculoos cream pancake (+2€)" : isSpanish ? "Pancake crema speculoos (+2€)" : "Pancake crème spéculoos (+2€)",
             isEnglish ? "Tiramisu French toast (+2€)" : isSpanish ? "Tostada francesa tiramisú (+2€)" : "Brioche perdue tiramisu (+2€)",
           ],
@@ -2861,34 +2850,6 @@ const MenuPage = () => {
             isEnglish ? "Iced latte (+3€)" : isSpanish ? "Latté helado (+3€)" : "Latté glacé (+3€)"
           ],
           type: "boisson_froide"
-        }
-      ]
-    },
-    {
-      id: 'etudiant',
-      name: isEnglish ? "Student Formula" : isSpanish ? "Fórmula estudiante" : "Formule étudiante",
-      price: "12 €",
-      emoji: "🎓",
-      description: isEnglish 
-        ? "Specially designed for students"
-        : isSpanish 
-        ? "Especialmente diseñada para estudiantes"
-        : "Spécialement conçue pour les étudiants",
-      sections: [
-        {
-          title: isEnglish ? "Included" : isSpanish ? "Incluido" : "Inclus",
-          fixed: [
-            isEnglish ? "1 portion of fries" : isSpanish ? "1 porción de papas fritas" : "1 frite de pomme de terre", 
-            isEnglish ? "1 can of choice" : isSpanish ? "1 lata a elegir" : "1 canette au choix"
-          ]
-        },
-        {
-          title: "Burger",
-          options: [
-            isEnglish ? "Chicken burger" : isSpanish ? "Hamburguesa de pollo" : "Burger poulet",
-            isEnglish ? "Beef burger" : isSpanish ? "Hamburguesa de carne" : "Burger viande hachée"
-          ],
-          type: "burger"
         }
       ]
     }

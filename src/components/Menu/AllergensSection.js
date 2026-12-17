@@ -41,7 +41,6 @@ const ALLERGEN_DATA = [
       { name: { fr: 'Œuf brouillé, bacon, tomate cerise', en: 'Scrambled egg, bacon, cherry tomato', es: 'Huevo revuelto, bacon, tomate cherry' }, allergens: ['gluten', 'oeufs'] },
       { name: { fr: "Caviar d'aubergine, émincé de poulet, parmesan", en: 'Eggplant caviar, sliced chicken, parmesan', es: 'Caviar de berenjena, pollo laminado, parmesano' }, allergens: ['gluten', 'lait'] },
       { name: { fr: 'Saumon, guacamole maison, fleur de sel', en: 'Salmon, homemade guacamole, fleur de sel', es: 'Salmón, guacamole casero, flor de sal' }, allergens: ['gluten', 'poissons'] },
-      { name: { fr: 'Houmous à la betterave, avocat, noix', en: 'Beetroot hummus, avocado, walnuts', es: 'Hummus de remolacha, aguacate, nueces' }, allergens: ['gluten', 'coque'] },
       { name: { fr: 'Crevettes, avocat, tomates cerises, fromage frais', en: 'Shrimp, avocado, cherry tomatoes, cream cheese', es: 'Gambas, aguacate, tomates cherry, queso fresco' }, allergens: ['gluten', 'crustaces', 'lait'] },
       { name: { fr: 'Burrata, tomates cœur de bœuf, pesto', en: 'Burrata, beef heart tomatoes, pesto', es: 'Burrata, tomates corazón de buey, pesto' }, allergens: ['gluten', 'lait'] },
       { name: { fr: 'Toast œuf brouillé avocat, fromage frais, ciboulette', en: 'Scrambled egg avocado toast, cream cheese, chives', es: 'Tostada huevo revuelto aguacate, queso fresco, cebollino' }, allergens: ['gluten', 'oeufs', 'lait'] },
