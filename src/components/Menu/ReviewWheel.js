@@ -7,70 +7,73 @@ import { useTranslation } from 'react-i18next';
 
 const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJz1t6mV0nVQ0ReiRRJk46vgI';
 
-// Probabilités : menu = 0,01 %, toast = 5 %, le reste réparti selon le prix
-// du produit (moins c'est cher, plus la chance est grande) :
-// Canette 2 € → 27 % · Croissant 2 € → 27 % · Boisson chaude ~3 € → 21,99 %
-// Smoothie 5,50 € → 9,5 % · Milkshake 5,50 € → 9,5 %
+// Probabilités : seuls la canette, le croissant, le chocolat chaud et le café
+// peuvent être gagnés (25 % chacun). Les autres lots restent affichés sur la
+// roue mais ont un poids de 0 : ils ne sortent jamais.
 const PRIZES = [
   {
     id: 'menu',
-    weight: 0.0001,
+    weight: 0,
     color: '#BE6A65',
     emoji: '🎁',
     label: { fr: 'Formule Efficace', en: 'Efficace menu', es: 'Fórmula Efficace' },
   },
   {
     id: 'canette',
-    weight: 0.27,
+    weight: 0.25,
     color: '#013927',
     emoji: '🥤',
     label: { fr: 'Une canette', en: 'A canned drink', es: 'Una lata' },
   },
   {
     id: 'croissant',
-    weight: 0.27,
+    weight: 0.25,
     color: '#2B5B4A',
     emoji: '🥐',
     label: { fr: 'Un croissant', en: 'A croissant', es: 'Un croissant' },
   },
   {
-    id: 'chaude',
-    weight: 0.2199,
+    id: 'chocolat',
+    weight: 0.25,
     color: '#013927',
+    emoji: '🍫',
+    label: { fr: 'Chocolat chaud', en: 'Hot chocolate', es: 'Chocolate caliente' },
+  },
+  {
+    id: 'cafe',
+    weight: 0.25,
+    color: '#2B5B4A',
     emoji: '☕',
-    label: { fr: 'Boisson chaude', en: 'A hot drink', es: 'Bebida caliente' },
+    label: { fr: 'Un café', en: 'A coffee', es: 'Un café' },
   },
   {
     id: 'smoothie',
-    weight: 0.095,
-    color: '#2B5B4A',
+    weight: 0,
+    color: '#013927',
     emoji: '🍹',
     label: { fr: 'Un smoothie', en: 'A smoothie', es: 'Un smoothie' },
   },
   {
     id: 'milkshake',
-    weight: 0.095,
-    color: '#013927',
+    weight: 0,
+    color: '#2B5B4A',
     emoji: '🥛',
     label: { fr: 'Un milkshake', en: 'A milkshake', es: 'Un batido' },
   },
-  {
-    id: 'toast',
-    weight: 0.05,
-    color: '#A5754F',
-    emoji: '🍳',
-    label: { fr: 'Toast œuf bacon', en: 'Egg bacon toast', es: 'Tostada huevo bacon' },
-  },
 ];
 
+// Tirage pondéré : un lot de poids 0 ne peut jamais être tiré.
 const pickPrizeIndex = () => {
-  const r = Math.random();
-  let cumulative = 0;
+  const total = PRIZES.reduce((sum, p) => sum + p.weight, 0);
+  let r = Math.random() * total;
+  let last = 0;
   for (let i = 0; i < PRIZES.length; i++) {
-    cumulative += PRIZES[i].weight;
-    if (r < cumulative) return i;
+    if (PRIZES[i].weight <= 0) continue;
+    last = i;
+    r -= PRIZES[i].weight;
+    if (r < 0) return i;
   }
-  return PRIZES.length - 1;
+  return last;
 };
 
 const Overlay = styled(motion.div)`
@@ -407,7 +410,7 @@ const DoneButton = styled.button`
   }
 `;
 
-// Géométrie des parts (5 parts égales de 72°)
+// Géométrie des parts (parts égales)
 const SEGMENT_ANGLE = 360 / PRIZES.length;
 const CX = 145;
 const CY = 145;
@@ -515,9 +518,9 @@ const ReviewWheel = ({ open, onClose }) => {
                 </StepTitle>
                 <StepText>
                   {t(
-                    "Laissez-nous un avis sur Google, puis tournez la roue pour tenter de gagner une canette, un croissant, un smoothie, un toast œuf bacon… ou même une formule l'Efficace !",
-                    "Leave us a Google review, then spin the wheel for a chance to win a canned drink, a croissant, a smoothie, an egg bacon toast… or even our 'l'Efficace' set menu!",
-                    "Déjanos una reseña en Google y gira la ruleta para ganar una lata, un croissant, un smoothie, una tostada de huevo y bacon… ¡o incluso nuestra fórmula 'l'Efficace'!"
+                    "Laissez-nous un avis sur Google, puis tournez la roue pour tenter de gagner une canette, un croissant, un chocolat chaud, un café, un smoothie… ou même une formule l'Efficace !",
+                    "Leave us a Google review, then spin the wheel for a chance to win a canned drink, a croissant, a hot chocolate, a coffee, a smoothie… or even our 'l'Efficace' set menu!",
+                    "Déjanos una reseña en Google y gira la ruleta para ganar una lata, un croissant, un chocolate caliente, un café, un smoothie… ¡o incluso nuestra fórmula 'l'Efficace'!"
                   )}
                 </StepText>
 
@@ -574,22 +577,22 @@ const ReviewWheel = ({ open, onClose }) => {
                         >
                           <text
                             x={CX}
-                            y={40}
+                            y={36}
                             textAnchor="middle"
-                            fontSize="20"
+                            fontSize="18"
                           >
                             {prize.emoji}
                           </text>
                           <text
                             x={CX}
-                            y={60}
+                            y={53}
                             textAnchor="middle"
-                            fontSize="9"
+                            fontSize="8"
                             fontWeight="700"
                             fill="#FDF9F0"
                           >
-                            {prize.label[lang].length > 17
-                              ? prize.label[lang].slice(0, 16) + '…'
+                            {prize.label[lang].length > 19
+                              ? prize.label[lang].slice(0, 18) + '…'
                               : prize.label[lang]}
                           </text>
                         </g>
