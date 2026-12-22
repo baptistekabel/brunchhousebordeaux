@@ -8,6 +8,7 @@ import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
 import AllergensSection from '../components/Menu/AllergensSection';
 import ReviewWheel from '../components/Menu/ReviewWheel';
+import PartnerBanner from '../components/Menu/PartnerBanner';
 import { LiquidGlassCard } from '../components/LiquidGlass';
 import { createScrollTrigger } from '../hooks/useScrollAnimation';
 import { localizedPath } from '../seo/lang';
@@ -3248,6 +3249,8 @@ const MenuPage = () => {
       </MenuContainer>
 
       <ReviewWheel open={showWheel} onClose={() => setShowWheel(false)} />
+
+      <PartnerBanner />
       
       <Footer />
       

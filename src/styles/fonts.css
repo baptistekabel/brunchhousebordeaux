@@ -95,3 +95,12 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* Inter Tight - bannière partenaire 1PACT Pare-Brise */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../../public/fonts/InterTight-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
