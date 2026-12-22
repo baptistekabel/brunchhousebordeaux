@@ -31,7 +31,6 @@ const BannerSection = styled.section`
   width: 100%;
   padding: ${props => props.theme.spacing.md} 0;
   background: ${props => getBackgroundColor(props.$variant)};
-claude
   position: relative;
   overflow: hidden;
 
